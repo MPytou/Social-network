@@ -1,0 +1,26 @@
+# Node
+**/node_modules/
+
+# Angular build
+/frontend-ProjetASA/dist/
+/frontend-ProjetASA/out-tsc/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# SQLite DB
+**/backend-ProjetASA-Go/data.db
+
+# Misc
+coverage/
+.env

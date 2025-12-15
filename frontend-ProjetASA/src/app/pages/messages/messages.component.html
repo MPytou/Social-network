@@ -1,0 +1,66 @@
+<div class="messages-container">
+
+  <!-- Sidebar component -->
+  <app-nav-sidebar></app-nav-sidebar>
+
+  <!-- Contenu principal -->
+  <main class="content">
+    <div class="messages-header">
+      <h1>Messages</h1>
+      <span class="conversation-count">{{ conversations.length }} conversation{{ conversations.length > 1 ? 's' : '' }}</span>
+    <div class="start-new">
+      <h3>Démarrer une discussion</h3>
+      <div class="start-controls">
+        <select [(ngModel)]="selectedFriendId">
+          <option [ngValue]="null">Choisir un ami…</option>
+          <option *ngFor="let f of filteredFriends" [ngValue]="f.id">{{ f.username }}</option>
+        </select>
+        <button class="start-btn" (click)="startConversationById()" [disabled]="!selectedFriendId">Discuter</button>
+      </div>
+      <div *ngIf="filteredFriends.length === 0" class="empty">Aucun ami correspondant.</div>
+    </div>
+    </div>
+
+    <div class="toolbar">
+      <input type="text" [(ngModel)]="searchTerm" placeholder="Rechercher une conversation ou un ami...">
+    </div>
+
+    <!-- Liste des conversations -->
+    <div *ngIf="!selectedConversation" class="conversation-list">
+      <div *ngFor="let convo of filteredConversations" class="conversation-card" (click)="selectConversation(convo)">
+        <div class="conversation-avatar">{{ convo.name.charAt(0).toUpperCase() }}</div>
+        <div class="conversation-details">
+          <div class="conversation-name">{{ convo.name }}</div>
+          <div class="conversation-preview">{{ preview(convo) }}</div>
+        </div>
+        <div class="conversation-arrow">→</div>
+      </div>
+
+    </div>
+
+    <!-- Conversation sélectionnée -->
+    <div *ngIf="selectedConversation" class="chat">
+      <div class="chat-header">
+        <button class="back-btn" (click)="backToList()">← Retour</button>
+        <div class="chat-header-info">
+          <div class="chat-avatar">{{ selectedConversation.name.charAt(0).toUpperCase() }}</div>
+          <h2 class="chat-title">{{ selectedConversation.name }}</h2>
+        </div>
+      </div>
+
+      <div class="messages">
+        <div *ngFor="let msg of selectedConversation.messages" 
+             [ngClass]="{'my-message': msg.sender === 'Vous', 'other-message': msg.sender !== 'Vous'}">
+          <div class="message-bubble">
+            <div class="message-content">{{ msg.content }}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="new-message">
+        <input type="text" [(ngModel)]="newMessageContent" placeholder="Écrivez votre message..." (keyup.enter)="sendMessage()">
+        <button class="send-btn" (click)="sendMessage()" [disabled]="!newMessageContent.trim()">📤</button>
+      </div>
+    </div>
+  </main>
+</div>

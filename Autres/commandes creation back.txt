@@ -1,0 +1,33 @@
+ mvn archetype:generate \
+-DarchetypeGroupId=org.codehaus.mojo.archetypes \
+-DarchetypeArtifactId=pom-root \
+-DarchetypeVersion=RELEASE \
+-DgroupId=fr.nantes.universite \
+-DartifactId=backend-ProjetASA \
+-Dversion=1.0-SNAPSHOT \
+-DinteractiveMode=false
+
+mvn archetype:generate -DgroupId=fr.universite.nantes -DartifactId=projetASA-api \
+    -Dversion=1.0-SNAPSHOT \
+    -DpackageName=fr.universite.nantes.projetASA.common \
+    -DarchetypeGroupId=org.apache.maven.archetypes \
+    -DarchetypeArtifactId=maven-archetype-quickstart \
+    -DarchetypeVersion=RELEASE \
+    -DinteractiveMode=false
+    
+    
+mvn archetype:generate -DgroupId=fr.universite.nantes -DartifactId=projetASA-domain \
+    -Dversion=1.0-SNAPSHOT \
+    -DpackageName=fr.universite.nantes.projetASA.domain \
+    -DarchetypeGroupId=org.apache.maven.archetypes \
+    -DarchetypeArtifactId=maven-archetype-quickstart \
+    -DarchetypeVersion=RELEASE \
+    -DinteractiveMode=false
+
+mvn archetype:generate -DgroupId=fr.universite.nantes -DartifactId=projetASA-spring \
+    -Dversion=1.0-SNAPSHOT \
+    -DpackageName=fr.universite.nantes.projetASA.spring \
+    -DarchetypeGroupId=org.apache.maven.archetypes \
+    -DarchetypeArtifactId=maven-archetype-quickstart \
+    -DarchetypeVersion=RELEASE \
+    -DinteractiveMode=false

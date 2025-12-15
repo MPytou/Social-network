@@ -1,0 +1,53 @@
+@startuml
+left to right direction
+
+component PostManager {
+  port " " as pcp
+  port " " as pco
+  port " " as pep
+}
+
+component MessageService {
+  port " " as mem
+  port " " as mlm
+  port " " as men
+  port " " as mep
+}
+
+component Storage {
+  port " " as sep
+  port " " as smp
+  port " " as scc
+  port " " as scn
+  port " " as saa
+}
+
+component NotificationService {
+  port " " as nen
+  port " " as nrn
+}
+
+
+component UserManager {
+  port " " as ucp
+  port " " as uco
+  port " " as uem
+  port " " as ucc
+  port " " as ucn
+  port " " as uaa
+  port " " as urn
+  port " " as ulm
+}
+
+ucp -- pcp : CreerPost
+uco -- pco : ConsulterPost
+uem -- mem : EnvoieMessage
+ulm -- mlm : LireMessage
+men -- nen : EnvoieNotifMsg
+nrn -- urn : ReceptionNotifMsg
+pep -- sep : EnregistrerPost
+mep -- smp : EnregistrerMsg
+ucc -- scc : CreerCompte
+ucn -- scn : Connexion
+uaa -- saa : AjouterAmi
+@enduml

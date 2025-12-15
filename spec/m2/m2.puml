@@ -1,0 +1,110 @@
+@startuml
+title Métamodèle M2 : Architecture à Base de Composants
+left to right direction
+
+class Composant {
+  +nom : String
+  +propriétés : String
+  +contraintesTechniques : String
+}
+
+abstract class Interface {
+  +name : String
+}
+
+
+class InterfaceFournie{}
+class InterfaceRequise{}
+
+Composant  "1..n" *-- "1" InterfaceFournie
+Composant "0..n" *-- "1" InterfaceRequise
+
+' InterfaceFournie --|> Interface
+' InterfaceRequise --|> Interface
+
+Service --|> Interface
+Port --|> Interface
+
+' ----------- PORT --------------
+
+abstract class Port {
+  +nom : String
+}
+
+class PortFournis {}
+class PortRequis {}
+
+PortFournis --|> Port
+PortRequis --|> Port
+
+
+' ------------- SERVICE -------------
+
+abstract class Service {
+  +nom : String
+}
+
+class ServiceFournis {}
+class ServiceRequis {}
+
+ServiceFournis --|> Service
+ServiceRequis --|> Service
+
+
+InterfaceFournie "1..n" *-- "1" ServiceFournis
+InterfaceFournie "1..n" *-- "1" PortFournis
+
+InterfaceRequise "0..n" *-- "1" ServiceRequis
+InterfaceRequise "0..n" *-- "1" PortRequis
+
+' ------------- CONNECTEURS ------------------
+
+class Connecteur {
+  +nom : String
+}
+
+abstract class Rule {
+  +nom : String
+}
+
+class RuleFROM {}
+class RuleTO {}
+
+Connecteur "1..n" *-- "1" RuleFROM
+Connecteur "1..n" *-- "1" RuleTO
+RuleFROM --|> Rule
+RuleTO --|> Rule
+
+PortRequis "1" -- "1" RuleFROM
+PortFournis "1" -- "1" RuleTO
+
+
+'-------------- CONFIGURATION -------------
+package "Configuration" {
+  class Attachement {}
+  class Binding {}
+  abstract class PortCONFIG{
+    +nom : String
+  }
+  class InterfaceCONFIG{
+    +nom : String
+  }
+  class PortFournisCONFIG {}
+  class PortRequisCONFIG {}
+}
+
+InterfaceCONFIG "0..n" *-- "1" PortCONFIG
+
+PortCONFIG "0..1" -- "1" Binding
+Binding "1" -- "0..n" Composant
+
+Composant "0..1" -- "1" Attachement
+Attachement "1" -- "1" Connecteur : TO
+Attachement "1" -- "1" Connecteur : FROM
+
+Configuration *-- "1" Composant
+Configuration "0..n" *-- "1" Connecteur
+
+PortFournisCONFIG --|> PortCONFIG
+PortRequisCONFIG --|> PortCONFIG
+@enduml

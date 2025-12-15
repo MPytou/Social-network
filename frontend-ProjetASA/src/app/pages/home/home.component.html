@@ -1,0 +1,72 @@
+<div class="home-container">
+
+  <!-- Sidebar component -->
+  <app-nav-sidebar></app-nav-sidebar>
+
+  <!-- Contenu principal -->
+  <main class="content">
+    <div class="search-bar">
+      <input type="text" [(ngModel)]="search" placeholder="Rechercher des posts ou des auteurs...">
+    </div>
+    <div class="welcome-section">
+      <h1>Bienvenue 👋</h1>
+    </div>
+
+    <!-- Formulaire de nouveau post -->
+    <div class="new-post-card">
+      <div class="post-header">
+        <div class="user-avatar">{{ (auth.getCurrentUser()?.username || 'U').charAt(0).toUpperCase() }}</div>
+        <div class="post-input-wrapper">
+          <textarea [(ngModel)]="newPostContent" placeholder="Quoi de neuf ?"></textarea>
+        </div>
+      </div>
+      <div class="post-actions">
+        <button class="btn-primary" (click)="addPost()" [disabled]="!newPostContent.trim()">📝 Publier</button>
+      </div>
+    </div>
+
+    <!-- Fil d'actualité -->
+    <div class="feed-header">
+      <h2>Fil d'actualité</h2>
+      <span class="post-count">{{ posts.length }} publication{{ posts.length > 1 ? 's' : '' }}</span>
+    </div>
+
+    <div class="posts-container">
+      <div *ngFor="let post of filteredPosts()" class="post-card">
+        <div class="post-card-header">
+          <div class="post-author-info">
+            <div class="author-avatar">{{ post.author.charAt(0).toUpperCase() }}</div>
+            <div class="author-details">
+              <strong class="author-name" (click)="viewAuthor(post.author)" title="Voir le profil">{{ post.author }}</strong>
+              <span class="post-time">Il y a quelques instants</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Edition du post -->
+        <div *ngIf="editingPostId === post.id" class="edit-mode">
+          <textarea [(ngModel)]="editContent" class="edit-textarea"></textarea>
+          <div class="edit-actions">
+            <button class="btn-save" (click)="saveEdit(post)">💾 Enregistrer</button>
+            <button class="btn-cancel" (click)="cancelEdit()">Annuler</button>
+          </div>
+        </div>
+
+        <!-- Affichage normal -->
+        <div *ngIf="editingPostId !== post.id">
+          <p class="post-content">{{ post.content }}</p>
+          <div class="post-actions-bar">
+            <button class="btn-action" (click)="startEditing(post)">✏️ Modifier</button>
+            <button class="btn-action btn-delete" (click)="deletePost(post)">🗑️ Supprimer</button>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="posts.length === 0" class="empty-state">
+        <div class="empty-icon">📭</div>
+        <p>Aucune publication pour le moment</p>
+        <span>Soyez le premier à partager quelque chose !</span>
+      </div>
+    </div>
+  </main>
+</div>

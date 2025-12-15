@@ -1,0 +1,80 @@
+System MiniNet = {
+    Component PostManager = {
+        Port GetPost,ReceptionNotifMsg        Port RequestCreatePost,
+        Port CreatePost
+    }
+    Component Storage = {
+        Port CreatePostPersistent,
+        Port CreateUserPersistent,
+        Port Connextion,
+        Port AddFriendPersistent,
+        Port CreateMsgPersistent
+    }
+    Component UserManager = {
+        Port GetPost,
+        Port RequestCreatePost,
+        Port CreateUser,
+        Port Connection,
+        Port AddFriend,
+        Port GetMessage,
+        Port SendMessage,
+        Port ReceiveNotif
+    }
+    Component MessageService = {
+        Port RegisterMsg,
+        Port SendRequestNotif,
+        Port GetMessage,
+        Port SendMessage
+    }
+    Component NotificationService = {
+        Port GetRequestNotif,
+        Port SendNotif
+    }
+
+    Connector EnregistrerPost = {Roles {Caller, Called} }
+    Connector ConsulterPost = {Roles {Caller, Called} }
+    Connector CreerPost = {Roles {Caller, Called} }
+    Connector CreerCompte = {Roles {Caller, Called} }
+    Connector Connexion = {Roles {Caller, Called} }
+    Connector AjouterAmi = {Roles {Caller, Called} }
+    Connector LireMessage = {Roles {Caller, Called} }
+    Connector EnvoieMessage = {Roles {Caller, Called} }
+    Connector ReceptionNotifMsg = {Roles {Caller, Called} }
+    Connector EnregisterMsg = {Roles {Caller, Called} }
+    Connector EnvoieNotifMsg = {Roles {Caller, Called} }
+
+    Attachements : {
+        MessageService.SendRequestNotif to EnvoieNotifMsg.Caller
+        NotificationService.GetRequestNotif to EnvoieNotifMsg.Called
+
+        NotificationService.SendNotif to UserManager.Caller
+        UserManager.ReceiveNotif to ReceptionNotifMsg.Called
+
+        MessageService.SendMessage to EnvoieMessage.Called
+        UserManager.SendMessage to EnvoieMessage.Caller
+
+        MessageService.GetMessage to LireMessage.Called
+        UserManager.GetMessage to LireMessage.Caller
+
+        MessageService.RegisterMsg to EnregisterMsg.Caller
+        Storage.CreateMsgPersistent to EnregisterMsg.Called
+
+        Storage.AddFriendPersistent to AjouterAmi.Called
+        UserManager.AddFriend to AjouterAmi.Caller
+
+        UserManager.Connexion to Connexion.Caller
+        Storage.Connextion to Connection.Called
+
+        UserManager.CreateUser to CreerCompte.Caller
+        Storage.CreateUserPersistent to CreerCompte.Called
+
+        UserManager.RequestCreatePost to CreerPost.Caller
+        PostManager.CreatePost to CreerPost.Called
+
+        PostManager.RequestCreatePost to EnregistrerPost.Caller,
+        Storage.CreatePostPersistent to EnregistrerPost.Called,
+
+        UserManager.GetPost to ConsulterPost.Caller
+        PostManager.GetPost to ConsulterPost.Called
+    }
+}

@@ -1,0 +1,88 @@
+<div class="profil-container">
+
+  <!-- Sidebar component -->
+  <app-nav-sidebar></app-nav-sidebar>
+
+  <!-- Contenu principal -->
+
+  <main class="content">
+    <div class="profil-header">
+      <h1>{{ isViewingOther ? 'Profil de ' + user.username : 'Mon Profil' }}</h1>
+    </div>
+
+    <div class="profil-card">
+      <div class="profil-avatar">
+        {{ user.username.charAt(0).toUpperCase() }}
+      </div>
+      <div *ngIf="!editMode" class="profil-info">
+        <div class="profil-username">{{ user.username }}</div>
+        <div *ngIf="!isViewingOther || !viewedUserIsPrivate || isAlreadyFriend" class="profil-bio">{{ user.bio }}</div>
+        <div *ngIf="isViewingOther && viewedUserIsPrivate && !isAlreadyFriend" class="profil-bio-hidden">🔒 Profil privé - Devenez ami pour voir la bio</div>
+        <button *ngIf="!isViewingOther" class="edit-btn" (click)="toggleEdit()">✔️ Modifier</button>
+        <button
+          *ngIf="isViewingOther && !isAlreadyFriend && !requestAlreadySent"
+          class="add-friend-btn"
+          [disabled]="isSendingRequest[viewedUserId]"
+          (click)="sendFriendRequest()"
+        >
+          {{ isSendingRequest[viewedUserId] ? 'Envoi…' : '➕ Envoyer une demande d\'ami' }}
+        </button>
+        <div *ngIf="isViewingOther && requestAlreadySent" class="friend-badge" style="background: #f39c12">⏳ Demande envoyée</div>
+        <div *ngIf="isViewingOther && isAlreadyFriend" class="friend-badge">✅ Déjà ami</div>
+      </div>
+
+      <div *ngIf="editMode" class="profil-edit">
+        <label for="username">Pseudo :</label>
+        <input id="username" type="text" [(ngModel)]="user.username" maxlength="32">
+
+        <label for="bio">Bio :</label>
+        <textarea id="bio" [(ngModel)]="user.bio" rows="3" maxlength="160"></textarea>
+
+        <div class="edit-actions">
+          <button class="save-btn" (click)="saveProfile()">💾 Enregistrer</button>
+          <button class="cancel-btn" (click)="toggleEdit()">❌ Annuler</button>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="!isViewingOther && pendingRequests && pendingRequests.length > 0" class="requests-card">
+      <h2>Demandes d'amis reçues</h2>
+      <ul class="requests-list">
+        <li *ngFor="let req of pendingRequests">
+          <span class="request-name">{{ req.fromName }}</span>
+          <div class="request-actions">
+            <button class="accept-btn" (click)="acceptRequest(req.id)">✓ Accepter</button>
+            <button class="reject-btn" (click)="rejectRequest(req.id)">✕ Refuser</button>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div *ngIf="!isViewingOther" class="friends-card">
+      <h2>Mes amis</h2>
+      <div *ngIf="friends && friends.length === 0" class="empty">Aucun ami pour l'instant.</div>
+      <ul class="friends-list" *ngIf="friends">
+        <li *ngFor="let f of friends">
+          <span>{{ f.username }}</span>
+          <button class="remove-btn" (click)="removeFriend(f.id)">Supprimer</button>
+        </li>
+      </ul>
+
+      <h3>Ajouter un ami</h3>
+      <div *ngIf="allUsers && allUsers.length === 0" class="empty">Aucun utilisateur disponible pour le moment.</div>
+      <div *ngIf="allUsers && allUsers.length > 0" class="add-friend-select">
+        <select [(ngModel)]="selectedUserId">
+          <option [ngValue]="null">Choisir un utilisateur…</option>
+          <option *ngFor="let u of filteredUsers" [ngValue]="u.id">
+            {{ u.username }}
+          </option>
+        </select>
+        <div class="actions">
+          <button class="add-btn" (click)="sendFriendRequest(selectedUserId || undefined)" [disabled]="!selectedUserId">Envoyer demande</button>
+          <span *ngIf="selectedUserId && hasSentRequest(selectedUserId)">Demande envoyée</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+</div>

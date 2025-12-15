@@ -1,0 +1,119 @@
+.nav-sidebar {
+  position: fixed;
+  top: var(--header-h);
+  bottom: var(--footer-h);
+  left: 0;
+  width: var(--sidebar-w);
+  background: linear-gradient(180deg, #1e3a8a 0%, #1d4ed8 100%);
+  border-right: 1px solid rgba(0, 0, 0, 0.08);
+  padding: 1rem 0 0 0; /* reduce bottom padding to lower actions */
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; /* sidebar itself doesn't scroll */
+}
+
+.sidebar-header {
+  padding: 0 1.25rem 1rem 1.25rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.sidebar-header h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: var(--text);
+}
+
+.user-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1.25rem 0.5rem 1.25rem;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.user-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+.user-details { display: grid; }
+.user-name { color: #ffffff; font-weight: 600; }
+.user-card:hover { background: rgba(255, 255, 255, 0.08); }
+
+.sidebar-nav {
+  padding: 0.5rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex: 1 1 auto;       /* fill available space */
+  overflow-y: auto;      /* only the links scroll */
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.875rem 1.5rem;
+  text-decoration: none;
+  color: #f8fafc;
+  transition: all 0.2s ease;
+  border-left: 3px solid transparent;
+}
+
+.nav-link:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  border-left-color: #ffffff;
+}
+
+.nav-link.active {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  border-left-color: #ffffff;
+  font-weight: 600;
+}
+
+.icon {
+  font-size: 1.5rem;
+  min-width: 1.5rem;
+  text-align: center;
+  color: #ffffff;
+}
+
+.label {
+  font-size: 1rem;
+  color: #f8fafc;
+}
+
+.nav-link:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: -2px;
+}
+
+.sidebar-actions {
+  margin-top: auto;      /* push to bottom of sidebar */
+  padding: 0.4rem 1rem 0.35rem 1rem; /* raise slightly from bottom */
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.logout-btn {
+  width: 100%;
+  background: #d32f2f;            /* red */
+  color: #ffffff;
+  border: 1px solid #b91c1c;      /* darker red border */
+  padding: 10px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background .2s ease, box-shadow .2s ease;
+}
+.logout-btn:hover { background: #b91c1c; }
+.logout-btn:focus-visible { outline: 2px solid #fecaca; outline-offset: 2px; }

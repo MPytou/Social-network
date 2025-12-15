@@ -1,0 +1,125 @@
+
+.parametres-container { font-family: Arial, sans-serif; }
+
+.content {
+  padding: 32px 24px 32px;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.settings-header {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 24px;
+}
+.settings-header h1 {
+  font-size: 2rem;
+  color: var(--text);
+  font-weight: 700;
+  margin: 0;
+}
+
+.settings-card {
+  background: var(--panel);
+  padding: 32px 28px 28px;
+  border-radius: 16px;
+  max-width: 420px;
+  width: 100%;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.10);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  align-items: stretch;
+}
+
+.settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 4px;
+}
+.settings-label {
+  font-size: 1.05rem;
+  color: var(--text);
+  font-weight: 500;
+}
+.settings-card input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.settings-card select {
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 2px solid rgba(0,0,0,0.06);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 1rem;
+  transition: border-color 0.2s;
+}
+.settings-card select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.save-btn {
+  padding: 10px 24px;
+  border-radius: 24px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-top: 12px;
+}
+.save-btn:hover {
+  background: #2980b9;
+}
+
+.privacy-hint {
+  margin-top: -8px;
+  padding: 8px 12px;
+  background: var(--bg);
+  border-radius: 8px;
+  border-left: 3px solid var(--accent);
+}
+.privacy-hint small {
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+/* Delete Account Styles */
+.delete-account-card {
+  margin-top: 32px;
+  text-align: center;
+}
+
+.delete-warning {
+  color: var(--muted);
+  font-size: 0.875rem;
+  margin: 0 0 16px 0;
+  line-height: 1.5;
+}
+
+.delete-btn {
+  padding: 12px 24px;
+  border-radius: 10px;
+  background: #dc2626;
+  color: white;
+  border: none;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.2s;
+  font-weight: 600;
+}
+
+.delete-btn:hover {
+  background: #b91c1c;
+}

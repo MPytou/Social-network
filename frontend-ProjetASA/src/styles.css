@@ -1,0 +1,111 @@
+:root{
+	--bg: #f6f8fa;
+	--panel: #ffffff;
+	--text: #1f2937;
+	--muted: #6b7280;
+	--primary: #2563eb;
+	--accent: #06b6d4;
+	--danger: #ef4444;
+	--sidebar: #2c3e50;
+	--shadow: rgba(2,6,23,0.08);
+	/* App shell sizes */
+	--header-h: 64px;
+	--footer-h: 56px;
+	--sidebar-w: 250px;
+}
+
+.dark-mode{
+	--bg: #0b1020;
+	--panel: #0f1724;
+	--text: #e6eef8;
+	--muted: #9aa6ba;
+	--primary: #60a5fa;
+	--accent: #34d399;
+	--danger: #f87171;
+	--sidebar: #0b1220;
+	--shadow: rgba(0,0,0,0.6);
+	--header-h: 64px;
+	--footer-h: 56px;
+	--sidebar-w: 250px;
+}
+
+html, body {
+	height: 100%;
+	margin: 0;
+	padding: 0;
+	font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+	background: linear-gradient(180deg, var(--bg), var(--bg));
+	color: var(--text);
+}
+
+/* App shell */
+.app-container {
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+}
+
+.card {
+	background: var(--panel);
+	box-shadow: 0 6px 18px var(--shadow);
+	border-radius: 10px;
+}
+
+.btn {
+	display: inline-flex;
+	align-items: center;
+	gap: .5rem;
+	padding: .5rem .9rem;
+	border-radius: 8px;
+	border: none;
+	cursor: pointer;
+	background: var(--primary);
+	color: white;
+}
+
+.muted { color: var(--muted); }
+
+/* helpers */
+.container { max-width: 1000px; margin: 0 auto; padding: 18px; }
+
+/* transitions */
+* { transition: background-color .25s ease, color .2s ease, box-shadow .25s ease, border-color .2s ease }
+
+.nav-sidebar nav a { padding: 8px 10px; border-radius: 8px; transition: background .2s ease }
+.nav-sidebar nav a:hover { background: rgba(255,255,255,0.04) }
+
+/* Remove accidental underlines on sidebar navigation links across the app */
+.nav-sidebar nav a,
+.nav-sidebar nav a:link,
+.nav-sidebar nav a:visited,
+.nav-sidebar nav a:hover,
+.nav-sidebar nav a:active,
+.nav-sidebar nav a.active {
+	text-decoration: none;
+	color: inherit;
+}
+.btn { transition: transform .08s ease, opacity .12s ease }
+.btn:active { transform: translateY(1px) }
+
+/* Ensure page content doesn't overlap the fixed footer on small screens */
+main.container { padding-bottom: 80px }
+
+/* Sidebar left-aligned (non-fixed) to keep layout natural but left-positioned */
+.sidebar {
+  position: relative;
+  width: 220px;
+  overflow-y: auto;
+}
+
+/* Ensure content flows to the right of the sidebar in page layouts that include it */
+.content, main.container .app-container, main.container {
+  margin-left: 0;
+}
+
+@media (max-width: 900px) {
+	.sidebar { position: relative; width: 100%; top: 0; bottom: auto }
+	.content, main.container { margin-left: 0 }
+	.app-footer { position: static }
+}
+
+

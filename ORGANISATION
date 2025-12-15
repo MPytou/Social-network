@@ -1,0 +1,41 @@
+Document architecture : 
+    - Diagramme UML
+        - Inscription
+        - Authentification 
+        - Poster messages courts
+        - Consulter publications
+        - Messageries privés
+        - Ajouter et supprimer des amis
+    - Diagramme ACME
+        compostants : 
+        - UserManager
+        - PostManager
+        - MessageService
+        - Storage
+        - NotificationService
+        
+        connecteurs: 
+        - UserMagager -> PostManager : CreerPost
+        - UserManager -> PostManager : ConsulterPost
+        - UserManager -> MessageService : EnvoieMessage
+        - UserManager -> MessageService : LireMessage
+        - MessageService -> NotificationService : EnvoieNotifMsg
+        - NotificationService -> UserManager : ReceptionNotifMsg
+        - PostManager -> Storage : EnregistrerPost
+        - MessageService -> Storage : EnregistrerMsg
+        - UserManager -> Storage : CreerCompte
+        - UserManager -> Storage : Connexion
+        - UserManager -> Storage : AjouterAmi
+
+Prototype fonctionnel : 
+    - choix du langage et justification
+        - Frontend -> Angular -> Simple
+        - Backend -> Java -> orienté objet
+        - BD -> Fichier texte + script bash -> Simple
+             -> Fichier JSON -> Simple *****
+             -> MariaDB -> SPARQL -> +compliqué
+    - implémentation
+    - Script de lancement -> Makefile 
+
+Présentation orale : 
+    - Faire diapo

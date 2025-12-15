@@ -1,0 +1,42 @@
+<div class="parametres-container">
+
+  <!-- Sidebar component -->
+  <app-nav-sidebar></app-nav-sidebar>
+
+  <!-- Contenu principal -->
+  <main class="content">
+    <div class="settings-header">
+      <h1>Paramètres</h1>
+    </div>
+
+    <div class="settings-card">
+      <div class="settings-row">
+        <label for="notif" class="settings-label">Notifications</label>
+        <input id="notif" type="checkbox" [(ngModel)]="settings.notifications">
+      </div>
+
+      <div class="settings-row">
+        <label for="darkmode" class="settings-label">Mode sombre</label>
+        <input id="darkmode" type="checkbox" [(ngModel)]="settings.darkMode" (change)="toggleDarkMode()">
+      </div>
+
+      <div class="settings-row">
+        <label for="privacy" class="settings-label">Confidentialité des posts</label>
+        <select id="privacy" [(ngModel)]="settings.privacy">
+          <option value="public">Public</option>
+          <option value="private">Privé</option>
+        </select>
+      </div>
+      <div class="privacy-hint">
+        <small>Public : Tout le monde voit vos posts | Privé : Seulement vos amis voient vos posts</small>
+      </div>
+
+      <button class="save-btn" (click)="saveSettings()">💾 Sauvegarder</button>
+    </div>
+
+    <div class="settings-card delete-account-card">
+      <p class="delete-warning">Cette action supprimera définitivement votre compte, tous vos posts, messages et connexions.</p>
+      <button class="delete-btn" (click)="confirmDeleteAccount()">🗑️ Supprimer mon compte</button>
+    </div>
+  </main>
+</div>

@@ -1,0 +1,22 @@
+<div class="container">
+    <div class="register-box">
+        <h1>Créer un compte</h1>
+
+        <form (submit)="$event.preventDefault()">
+            <input type="text" placeholder="Nom d'utilisateur" [(ngModel)]="username" name="username" [disabled]="loading" />
+            <input type="email" placeholder="Email (optionnel)" [(ngModel)]="email" name="email" [disabled]="loading" />
+            <input type="password" placeholder="Mot de passe" [(ngModel)]="password" name="password" [disabled]="loading" />
+            <input type="password" placeholder="Confirmer le mot de passe" [(ngModel)]="passwordConfirm" name="passwordConfirm" [disabled]="loading" />
+            <button type="button" (click)="onRegister()" [disabled]="loading">
+              {{ loading ? 'Création en cours...' : 'Créer un compte' }}
+            </button>
+        </form>
+
+        <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+        <p class="success" *ngIf="successMessage">{{ successMessage }}</p>
+
+        <p class="sign_in">
+            Vous avez un compte ? <a href="javascript:void(0)" (click)="goToLogin()">Se connecter</a>
+        </p>
+    </div>
+</div>

@@ -1,0 +1,25 @@
+<aside class="nav-sidebar">
+  <a class="user-card" routerLink="/profile">
+    <div class="user-avatar">{{ avatarLetter }}</div>
+    <div class="user-details">
+      <div class="user-name">{{ currentUser?.username || 'Invité' }}</div>
+    </div>
+  </a>
+  <nav class="sidebar-nav">
+    <a routerLink="/home" routerLinkActive="active" class="nav-link">
+      <span class="icon">🏠</span>
+      <span class="label">Accueil</span>
+    </a>
+    <a routerLink="/messages" routerLinkActive="active" class="nav-link">
+      <span class="icon">💬</span>
+      <span class="label">Messages</span>
+    </a>
+    <a routerLink="/parametres" routerLinkActive="active" class="nav-link">
+      <span class="icon">⚙️</span>
+      <span class="label">Paramètres</span>
+    </a>
+  </nav>
+  <div class="sidebar-actions">
+    <button class="logout-btn" (click)="logout()">Déconnexion</button>
+  </div>
+</aside>
